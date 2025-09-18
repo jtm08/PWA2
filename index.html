@@ -1,0 +1,51 @@
+<!--
+  index.html
+  Esta página sirve como punto de entrada para la práctica PWA2.  Muestra un encabezado,
+  una imagen de saludo, un área donde se insertará dinámicamente una gráfica de
+  fracciones y un lienzo sobre el que se dibujan líneas.  Además, registra un
+  Service Worker para que la aplicación funcione fuera de línea y pueda
+  interceptar algunas peticiones de imágenes.
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Vincula el manifiesto web para convertir este sitio en una aplicación instalable -->
+  <link rel="manifest" href="manifest.json" />
+  <title>PWA 18 SEP 2025</title>
+</head>
+<body>
+  <h1>Hola</h1>
+  <!-- Imagen de saludo; cuando el Service Worker está activo las solicitudes de jpg serán sustituidas -->
+  <img src="hola.jpg" alt="Imagen de saludo" />
+
+  <!-- Contenedor donde se insertará la gráfica generada por QuickChart -->
+  <div id="contenido"></div>
+
+  <!-- Enlace que invoca a la función para dibujar líneas en el lienzo -->
+  <a href="javascript:void(0)" onclick="exhibirLineas()">Exhibir líneas</a><br />
+
+  <!-- Lienzo para ilustrar el dibujo de líneas -->
+  <canvas id="lienzo" width="400" height="300" style="border:1px solid #000000;"></canvas>
+
+  <!-- Importa los módulos JavaScript de manera asíncrona -->
+  <script async src="lib1.js"></script>
+  <script async src="lib2.js"></script>
+
+  <script>
+    // Registra el Service Worker si el navegador lo soporta.  Esto permite
+    // interceptar peticiones de recursos y servir respuestas alternativas en
+    // línea con la práctica.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(function (registro) {
+          console.log('Registro del Service Worker satisfactorio con ámbito:', registro.scope);
+        })
+        .catch(function (err) {
+          console.error('El registro del Service Worker falló:', err);
+        });
+    }
+  </script>
+</body>
+</html>
